@@ -78,11 +78,15 @@ subtitle = "Επιστημονικά άρθρα και ερευνητικές ε
 
 **Κατάταξη περιοδικών:**   
 - **AJG (2024):** 1 × ABS 4★★★★ | 3 × ABS 3★★★ | 8 × ABS 2★★ | 1 × ABS 1★   
-- **ABDC (2026):** 1 × A* | 6 × A | 5 × B | 2 × C
+- **ABDC (2026):** 1 × A* | 6 × A | 6 × B | 2 × C
 
-**Σύνολο:** 16 δημοσιεύσεις σε διεθνή περιοδικά με κριτές
+**Σύνολο:** 17 δημοσιεύσεις σε διεθνή περιοδικά με κριτές
 
 ---
+
+* Dimitras, A., **Magerakis, E.**, & Peppas, G. (2027). Is the relationship between climate policy uncertainty and cash holding nonlinear? *The North American Journal of Economics and Finance, 87*, 102730. <a href="https://doi.org/10.1016/j.najef.2026.102730" class="doi-icon" target="_blank">🔗 doi</a> *(ABDC: B)*.
+
+    <details class="pub-abstract"><summary>Εμφάνιση περίληψης</summary><p>As climate-related risks intensify and environmental policy becomes increasingly uncertain, understanding how firms adjust their financial policies to climate policy uncertainty has become increasingly important. This paper examines whether corporate cash holdings respond nonlinearly to climate policy uncertainty (CPU). Using a panel of U.S. nonfinancial, non-utility firms over 1987-2023 and a news-based CPU index, we estimate polynomial specifications, complemented by a stacked event analysis around five major climate policy events, to capture heterogeneity across levels of uncertainty and firm exposure. The results reveal a fitted U-shaped pattern within the observed range of CPU: cash holdings decline by about 1.5 percentage points of assets across the central range of the CPU distribution and rise only at high CPU levels. Interpreted through real-options and precautionary-liquidity mechanisms, the pattern differs with firms’ investment opportunities, and firms with greater predetermined carbon exposure hold more cash after major climate policy events, suggesting that the liquidity response to CPU varies with the level of uncertainty and with firm characteristics. The findings contribute to the literature on policy uncertainty and corporate liquidity management and offer implications for the design of predictable climate regulation and for assessing firms’ capacity to adjust to transition risk.</p></details>
 
 *	**Magerakis, E.**, & Habib, A. (2026). Biodiversity risk and working capital management. *Business Strategy and the Environment, 35*(3), 3445-3467. <a href="https://doi.org/10.1002/bse.70317" class="doi-icon" target="_blank">🔗 doi</a> *(IF: 13.3, ABS: 3, ABDC: A)*.
 
