@@ -70,8 +70,8 @@ subtitle = ""
 ### Peer-Reviewed Journal Articles
 
 **Journal Rankings:**   
-- **AJG (2024):** 1 × ABS 4★★★★ | 3 × ABS 3★★★ | 9 × ABS 2★★ | 1 × ABS 1★   
-- **ABDC (2026):** 1 × A* | 6 × A | 6 × B | 2 × C
+- **AJG (2024):** 1 × ABS 4★★★★ | 3 × ABS 3★★★ | 9 × ABS 2★★ | 1 × ABS 1★ (14 of 17 articles)   
+- **ABDC (2026):** 1 × A* | 6 × A | 6 × B | 2 × C (15 of 17 articles)
 
 **Total**: 17 publications in international peer-reviewed journals
 
