@@ -1,5 +1,6 @@
 from serpapi import GoogleSearch
 import json
+import re
 import os
 import sys
 import urllib.error
@@ -170,9 +171,65 @@ def section(title, color, link, stats):
 
 
 LABELS = {
-    "en": {"gs": "Google Scholar Metrics", "sc": "Scopus Metrics", "cit": "Citations", "h": "H-Index", "i10": "i10-Index", "docs": "Documents"},
-    "el": {"gs": "Μετρήσεις Google Scholar", "sc": "Μετρήσεις Scopus", "cit": "Αναφορές", "h": "Δείκτης h", "i10": "Δείκτης i10", "docs": "Δημοσιεύσεις"},
+    "en": {"gs": "Google Scholar Metrics", "sc": "Scopus Metrics", "cit": "Citations", "h": "H-Index", "i10": "i10-Index", "docs": "Documents",
+           "act": "Research activity per year", "pub1": "publication", "pubs": "publications"},
+    "el": {"gs": "Μετρήσεις Google Scholar", "sc": "Μετρήσεις Scopus", "cit": "Αναφορές", "h": "Δείκτης h", "i10": "Δείκτης i10", "docs": "Δημοσιεύσεις",
+           "act": "Ερευνητική δραστηριότητα ανά έτος", "pub1": "δημοσίευση", "pubs": "δημοσιεύσεις"},
 }
+
+
+PUBLICATIONS_MD = "content/english/home/publications.md"
+
+
+def publications_per_year(path=PUBLICATIONS_MD, years=6):
+    """Count peer-reviewed journal articles per year on the website's publication list.
+
+    Returns [(year, count), ...] for the last `years` years up to the latest one listed.
+    """
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError:
+        return []
+    section = re.search(r"### Peer-Reviewed.*?(?=\n### |\Z)", text, re.S)
+    if not section:
+        return []
+    counts = {}
+    for line in section.group(0).splitlines():
+        m = re.match(r"\s*\*\s.*?\((\d{4})\)", line)
+        if m:
+            counts[int(m.group(1))] = counts.get(int(m.group(1)), 0) + 1
+    if not counts:
+        return []
+    last = max(counts)
+    return [(y, counts.get(y, 0)) for y in range(last - years + 1, last + 1)]
+
+
+def activity_chart(per_year, L):
+    """Small bar chart of publications per year (latest year highlighted)."""
+    if not per_year:
+        return ""
+    bar_w, gap, height = 14, 4, 46
+    top = max(c for _, c in per_year) or 1
+    width = len(per_year) * (bar_w + gap) - gap
+    bars = []
+    for i, (year, count) in enumerate(per_year):
+        h = round(count / top * height)
+        x = i * (bar_w + gap)
+        color = "#555555" if i == len(per_year) - 1 else "#b5b5b5"
+        tip = f"{year}: {count} {L['pub1'] if count == 1 else L['pubs']}"
+        if h:
+            bars.append(f'<rect x="{x}" y="{height - h + 12}" width="{bar_w}" height="{h}" rx="2" fill="{color}"><title>{tip}</title></rect>')
+        bars.append(f'<text x="{x + bar_w / 2}" y="{height - h + 9}" text-anchor="middle" font-size="9" fill="#666">{count}</text>')
+    svg = (f'<svg role="img" aria-label="{L["act"]}: ' + ", ".join(f"{y} {c}" for y, c in per_year) + f'" '
+           f'width="{width}" height="{height + 12}" viewBox="0 0 {width} {height + 12}" style="display: block; margin: 0 auto;">'
+           + "".join(bars) + "</svg>")
+    first, last = per_year[0][0], per_year[-1][0]
+    return f"""    <div style="text-align: center;">
+        {svg}
+        <div style="display: flex; justify-content: space-between; width: {width + 60}px; margin: 4px auto 0; font-size: 12px; color: #666;"><span>{first}</span><span>{last}</span></div>
+        <p style="margin: 6px 0 0; color: #666; font-size: 13px;">{L["act"]}</p>
+    </div>
+"""
 
 
 def render_box(gs, scopus, lang="en"):
@@ -186,6 +243,9 @@ def render_box(gs, scopus, lang="en"):
             L["sc"], "#E9711C",
             f"https://www.scopus.com/authid/detail.uri?authorId={scopus['author_id']}" if scopus.get('author_id') else None,
             [(scopus['total_citations'], L["cit"]), (scopus['h_index'], L["h"]), (scopus['documents'], L["docs"])]))
+    chart = activity_chart(publications_per_year(), L)
+    if chart:
+        parts.append(chart)
     divider = '    <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 15px 0;">\n'
     return ('<div style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; max-width: 400px; margin: 20px auto; font-family: Arial, sans-serif;">\n'
             + divider.join(parts) + "</div>\n")
