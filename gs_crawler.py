@@ -172,19 +172,20 @@ def section(title, color, link, stats):
 
 LABELS = {
     "en": {"gs": "Google Scholar Metrics", "sc": "Scopus Metrics", "cit": "Citations", "h": "H-Index", "i10": "i10-Index", "docs": "Documents",
-           "act": "Research activity per year", "pub1": "publication", "pubs": "publications"},
+           "act": "Research activity per year", "pub1": "publication", "pubs": "publications", "total": "{n} in total"},
     "el": {"gs": "Μετρήσεις Google Scholar", "sc": "Μετρήσεις Scopus", "cit": "Αναφορές", "h": "Δείκτης h", "i10": "Δείκτης i10", "docs": "Δημοσιεύσεις",
-           "act": "Ερευνητική δραστηριότητα ανά έτος", "pub1": "δημοσίευση", "pubs": "δημοσιεύσεις"},
+           "act": "Ερευνητική δραστηριότητα ανά έτος", "pub1": "δημοσίευση", "pubs": "δημοσιεύσεις", "total": "σύνολο {n}"},
 }
 
 
 PUBLICATIONS_MD = "content/english/home/publications.md"
 
 
-def publications_per_year(path=PUBLICATIONS_MD, years=6):
+def publications_per_year(path=PUBLICATIONS_MD):
     """Count peer-reviewed journal articles per year on the website's publication list.
 
-    Returns [(year, count), ...] for the last `years` years up to the latest one listed.
+    Returns [(year, count), ...] for every year from the first publication to the latest,
+    including years with none, so the bars add up to the full publication count.
     """
     try:
         text = open(path, encoding="utf-8").read()
@@ -200,15 +201,14 @@ def publications_per_year(path=PUBLICATIONS_MD, years=6):
             counts[int(m.group(1))] = counts.get(int(m.group(1)), 0) + 1
     if not counts:
         return []
-    last = max(counts)
-    return [(y, counts.get(y, 0)) for y in range(last - years + 1, last + 1)]
+    return [(y, counts.get(y, 0)) for y in range(min(counts), max(counts) + 1)]
 
 
 def activity_chart(per_year, L):
     """Small bar chart of publications per year (latest year highlighted)."""
     if not per_year:
         return ""
-    bar_w, gap, height = 14, 4, 46
+    bar_w, gap, height = 13, 3, 46
     top = max(c for _, c in per_year) or 1
     width = len(per_year) * (bar_w + gap) - gap
     bars = []
@@ -219,7 +219,8 @@ def activity_chart(per_year, L):
         tip = f"{year}: {count} {L['pub1'] if count == 1 else L['pubs']}"
         if h:
             bars.append(f'<rect x="{x}" y="{height - h + 12}" width="{bar_w}" height="{h}" rx="2" fill="{color}"><title>{tip}</title></rect>')
-        bars.append(f'<text x="{x + bar_w / 2}" y="{height - h + 9}" text-anchor="middle" font-size="9" fill="#666">{count}</text>')
+        if count:
+            bars.append(f'<text x="{x + bar_w / 2}" y="{height - h + 9}" text-anchor="middle" font-size="9" fill="#666">{count}</text>')
     svg = (f'<svg role="img" aria-label="{L["act"]}: ' + ", ".join(f"{y} {c}" for y, c in per_year) + f'" '
            f'width="{width}" height="{height + 12}" viewBox="0 0 {width} {height + 12}" style="display: block; margin: 0 auto;">'
            + "".join(bars) + "</svg>")
@@ -227,7 +228,7 @@ def activity_chart(per_year, L):
     return f"""    <div style="text-align: center;">
         {svg}
         <div style="display: flex; justify-content: space-between; width: {width + 60}px; margin: 4px auto 0; font-size: 12px; color: #666;"><span>{first}</span><span>{last}</span></div>
-        <p style="margin: 6px 0 0; color: #666; font-size: 13px;">{L["act"]}</p>
+        <p style="margin: 6px 0 0; color: #666; font-size: 13px;">{L["act"]} ({L["total"].format(n=sum(c for _, c in per_year))})</p>
     </div>
 """
 
