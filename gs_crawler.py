@@ -172,20 +172,21 @@ def section(title, color, link, stats):
 
 LABELS = {
     "en": {"gs": "Google Scholar Metrics", "sc": "Scopus Metrics", "cit": "Citations", "h": "H-Index", "i10": "i10-Index", "docs": "Documents",
-           "act": "Research activity per year", "pub1": "publication", "pubs": "publications", "total": "{n} in total"},
+           "act": "Research activity per year", "pub1": "publication", "pubs": "publications", "total": "{n} since {y}"},
     "el": {"gs": "Μετρήσεις Google Scholar", "sc": "Μετρήσεις Scopus", "cit": "Αναφορές", "h": "Δείκτης h", "i10": "Δείκτης i10", "docs": "Δημοσιεύσεις",
-           "act": "Ερευνητική δραστηριότητα ανά έτος", "pub1": "δημοσίευση", "pubs": "δημοσιεύσεις", "total": "σύνολο {n}"},
+           "act": "Ερευνητική δραστηριότητα ανά έτος", "pub1": "δημοσίευση", "pubs": "δημοσιεύσεις", "total": "{n} από το {y}"},
 }
 
 
 PUBLICATIONS_MD = "content/english/home/publications.md"
+ACTIVITY_START_YEAR = 2020  # first year shown in the research-activity chart
 
 
 def publications_per_year(path=PUBLICATIONS_MD):
     """Count peer-reviewed journal articles per year on the website's publication list.
 
-    Returns [(year, count), ...] for every year from the first publication to the latest,
-    including years with none, so the bars add up to the full publication count.
+    Returns [(year, count), ...] for every year from ACTIVITY_START_YEAR (or the first
+    publication, if later) to the latest, including years with none.
     """
     try:
         text = open(path, encoding="utf-8").read()
@@ -201,7 +202,8 @@ def publications_per_year(path=PUBLICATIONS_MD):
             counts[int(m.group(1))] = counts.get(int(m.group(1)), 0) + 1
     if not counts:
         return []
-    return [(y, counts.get(y, 0)) for y in range(min(counts), max(counts) + 1)]
+    first = max(min(counts), ACTIVITY_START_YEAR)
+    return [(y, counts.get(y, 0)) for y in range(first, max(counts) + 1)]
 
 
 def activity_chart(per_year, L):
@@ -228,7 +230,7 @@ def activity_chart(per_year, L):
     return f"""    <div style="text-align: center;">
         {svg}
         <div style="display: flex; justify-content: space-between; width: {width + 60}px; margin: 4px auto 0; font-size: 12px; color: #666;"><span>{first}</span><span>{last}</span></div>
-        <p style="margin: 6px 0 0; color: #666; font-size: 13px;">{L["act"]} ({L["total"].format(n=sum(c for _, c in per_year))})</p>
+        <p style="margin: 6px 0 0; color: #666; font-size: 13px;">{L["act"]} ({L["total"].format(n=sum(c for _, c in per_year), y=per_year[0][0])})</p>
     </div>
 """
 
