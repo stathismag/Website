@@ -208,6 +208,7 @@ pre, code, .highlight {
 /* Underline links inside running text so they do not rely on color alone */
 .home-section p a:not(.btn),
 .resources-callout a,
+.cookie-banner p a,
 .site-footer a:not(#back_to_top) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
