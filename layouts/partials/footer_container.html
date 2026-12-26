@@ -1,3 +1,6 @@
+{{/* Closes the <main> opened in navbar.html. */}}
+{{ if ne .Type "docs" }}</main>{{ end }}
+
 <div class="container">
   {{ partial "footer_section.html" . }}
 </div>
