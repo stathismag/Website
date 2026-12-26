@@ -2,7 +2,13 @@
   {{ partial "footer_section.html" . }}
 </div>
 
-<!-- Citation modal -->
+{{/* Citation modal, opened by "Cite" buttons. Those exist only for publication pages with a
+     cite.bib file, so leave the empty dialog out when there are none. */}}
+{{ $has_cite := false }}
+{{ range where (where .Site.RegularPages "Type" "publication") "Kind" "page" }}
+  {{ if .Resources.GetMatch "cite.bib" }}{{ $has_cite = true }}{{ end }}
+{{ end }}
+{{ if $has_cite }}
 <div id="modal" class="modal fade" role="dialog">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -27,3 +33,4 @@
     </div>
   </div>
 </div>
+{{ end }}

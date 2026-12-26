@@ -23,6 +23,10 @@
 
   {{ with $superuser_name }}<meta name="author" content="{{ . }}">{{ end }}
 
+  {{/* Page title: the home page uses home_title from params, other pages "Page | Site". */}}
+  {{ $page_title := printf "%s | %s" .Title .Site.Title }}
+  {{ if .IsHome }}{{ $page_title = .Site.Params.home_title | default .Site.Title }}{{ end }}
+
   {{/* Generate page description. */}}
   {{ $desc := "" }}
   {{ if .Params.summary }}
@@ -153,7 +157,7 @@
   {{ end }}
   <meta property="og:site_name" content="{{ .Site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}">
+  <meta property="og:title" content="{{ $page_title }}">
   <meta property="og:description" content="{{ $desc }}">
   {{- with $og_image }}<meta property="og:image" content="{{ . }}">{{end}}
   <meta property="og:locale" content="{{ .Site.LanguageCode | default "en-us" }}">
@@ -162,13 +166,22 @@
   {{ else if not .Date.IsZero }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">{{ end }}
   {{ if not .Lastmod.IsZero }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">{{ end }}
   {{ else }}
-  {{ if not .Date.IsZero }}<meta property="og:updated_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">{{ end }}
+  {{/* The home page is built from headless widgets, so take the newest git date among them. */}}
+  {{ $updated := .Lastmod }}
+  {{ if .IsHome }}
+    {{ range where .Site.Pages "Section" "author" }}{{ if .Lastmod.After $updated }}{{ $updated = .Lastmod }}{{ end }}{{ end }}
+    {{ with .Site.GetPage "/home" }}
+      {{ if .Lastmod.After $updated }}{{ $updated = .Lastmod }}{{ end }}
+      {{ range .Resources.ByType "page" }}{{ if .Lastmod.After $updated }}{{ $updated = .Lastmod }}{{ end }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if not $updated.IsZero }}<meta property="og:updated_time" content="{{ $updated.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">{{ end }}
   {{ end }}
 
   {{ partial "cookie_consent" . }}
   {{ partial "head_custom" . }}
 
-  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+  <title>{{ $page_title }}</title>
 
 </head>
 <body id="top" data-spy="scroll" data-target="{{ if or .IsHome .Params.widgets }}#navbar-main{{ else }}#TableOfContents{{ end }}" data-offset="71" {{ if not ($scr.Get "light") }}class="dark"{{ end }}>

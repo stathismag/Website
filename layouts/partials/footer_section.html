@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <p class="powered-by">
     {{ with .Site.GetPage "privacy.md" }}{{ printf "<a href=\"%s\">%s</a>" .RelPermalink .Title | safeHTML }}{{ end }}
-    {{ if .Site.GoogleAnalytics }}{{ with .Site.GetPage "privacy.md" }} &middot; {{ end }}<a href="#" data-cookie-settings>{{ if eq .Site.Language.Lang "el" }}Ρυθμίσεις cookies{{ else }}Cookie settings{{ end }}</a>{{ end }}
+    {{ if .Site.GoogleAnalytics }}{{ with .Site.GetPage "privacy.md" }} &middot; {{ end }}<a href="{{ with .Site.GetPage "privacy.md" }}{{ .RelPermalink }}{{ else }}#{{ end }}" role="button" data-cookie-settings>{{ if eq .Site.Language.Lang "el" }}Ρυθμίσεις cookies{{ else }}Cookie settings{{ end }}</a>{{ end }}
   </p>
 
   <p class="powered-by">

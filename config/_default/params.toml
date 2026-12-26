@@ -14,6 +14,9 @@ font = "plex_literata"
 # Description for social sharing and search engines. If undefined, superuser role is used in place.
 description = "Efstathios Magerakis - Assistant Professor of Financial Economics at the University of Patras, researching corporate finance and financial accounting."
 
+# Title of the home page in browser tabs, search results and link previews.
+home_title = "Efstathios Magerakis – Financial Economics, University of Patras"
+
 # Default image for social sharing and search engines. Place image in `static/img/` folder and specify image name here.
 sharing_image = "sharing-card.png"
 
