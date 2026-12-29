@@ -5,7 +5,7 @@
 <!-- Contact widget -->
 <div class="row contact-widget">
   <div class="col-12 col-lg-4 section-heading">
-    <h1>{{ with $page.Title }}{{ . | markdownify }}{{ end }}</h1>
+    <h2 class="section-title">{{ with $page.Title }}{{ . | markdownify }}{{ end }}</h2>
     {{ with $page.Params.subtitle }}<p>{{ . | markdownify }}</p>{{ end }}
   </div>
   <div class="col-12 col-lg-8">
@@ -57,6 +57,9 @@
       <li>
         <i class="fa-li fas fa-map-marker fa-2x" aria-hidden="true"></i>
         <span id="person-address" itemprop="address">{{ . | markdownify | emojify }}</span>
+        {{ if and (not $.Site.Params.map) $.Site.Params.latitude $.Site.Params.longitude }}
+        <br><a href="https://www.google.com/maps/search/?api=1&amp;query={{ $.Site.Params.latitude }},{{ $.Site.Params.longitude }}" target="_blank" rel="noopener">{{ if eq $.Site.Language.Lang "el" }}Προβολή στον χάρτη{{ else }}View on map{{ end }}</a>
+        {{ end }}
       </li>
       {{ end }}
 

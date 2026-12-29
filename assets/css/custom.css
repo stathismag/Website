@@ -141,10 +141,90 @@ pre, code, .highlight {
 
 .res-group .res-count {
   font-weight: 400;
-  opacity: 0.6;
+  color: #595959;
   font-size: 0.9em;
 }
 
 .res-group ul {
   margin-bottom: 0.9rem;
+}
+
+.dark .res-group .res-count {
+  color: #b8bcc8;
+}
+
+/* Heading levels follow the page outline (name h1, sections h2, items h3).
+   These rules keep the original look of each heading. */
+.section-title {
+  font-size: 2rem;
+  font-weight: 400;
+  margin-top: 2.25rem;
+}
+
+.section-heading .section-title,
+.search-header .search-title {
+  margin: 0 0 10px;
+}
+
+.search-header .search-title {
+  font-size: 2rem;
+  margin: 0;
+  line-height: 1;
+}
+
+.portrait-title .portrait-name {
+  font-size: 1.75em;
+  font-weight: 300;
+  color: #000;
+  margin: 20px 0 10px;
+}
+
+.portrait-title .portrait-role {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #666;
+  margin: 0 0 10px;
+}
+
+.dark .portrait-title .portrait-name {
+  color: #fff;
+}
+
+.dark .portrait-title .portrait-role {
+  color: #b8bcc8;
+}
+
+.card h3.exp-title,
+.card h3.exp-company {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Underline links inside running text so they do not rely on color alone */
+.home-section p a:not(.btn),
+.resources-callout a,
+.cookie-banner p a,
+.site-footer a:not(#back_to_top) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Section subtitles: enough contrast on the light background */
+.section-heading p {
+  color: #595959;
+}
+
+.dark .section-heading p {
+  color: #b8bcc8;
+}
+
+/* Current menu item: lighter tint so it is readable on the blue bar */
+.navbar-light .navbar-nav .nav-item > a.active,
+.navbar-light .navbar-nav .nav-link.active {
+  color: #d0d7ff !important;
 }

@@ -80,7 +80,7 @@ contact_links = [
 #   1: Google Maps
 #   2: OpenStreetMap (Mapnik)
 #   3: OpenStreetMap (Mapbox)
-map = 2
+map = 0  # 0 shows a "View on map" link to the coordinates below instead of an embedded map
 map_api_key = ""
 latitude = "38.287000"
 longitude = "21.781863"

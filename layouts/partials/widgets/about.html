@@ -22,28 +22,46 @@
     <div id="profile">
 
       {{ if $.Site.Params.gravatar }}
-      <img class="portrait" src="https://s.gravatar.com/avatar/{{ md5 $person.email }}?s=200')" itemprop="image" alt="Avatar">
+      <img class="portrait" src="https://s.gravatar.com/avatar/{{ md5 $person.email }}?s=200" width="200" height="200" fetchpriority="high" itemprop="image" alt="{{ $person.name }}">
       {{ else if $avatar }}
       {{ $avatar_image := $avatar.Fill "250x250 Center" }}
-      <img class="portrait" src="{{ $avatar_image.RelPermalink }}" itemprop="image" alt="Avatar">
+      <img class="portrait" src="{{ $avatar_image.RelPermalink }}" width="{{ $avatar_image.Width }}" height="{{ $avatar_image.Height }}" fetchpriority="high" itemprop="image" alt="{{ $person.name }}">
       {{ end }}
 
       <div class="portrait-title">
-        <h2 itemprop="name">{{ $person.name }}</h2>
-        {{ with $person.role }}<h3 itemprop="jobTitle">{{ . }}</h3>{{ end }}
+        <h1 class="portrait-name" itemprop="name">{{ $person.name }}</h1>
+        {{ with $person.role }}<div class="portrait-role" itemprop="jobTitle">{{ . }}</div>{{ end }}
 
         {{ range $person.organizations }}
-        <h3 itemprop="worksFor" itemscope itemtype="http://schema.org/Organization">
+        <div class="portrait-role" itemprop="worksFor" itemscope itemtype="http://schema.org/Organization">
           {{ with .url }}<a href="{{ . }}" target="_blank" itemprop="url" rel="noopener">{{ end }}
           <span itemprop="name">{{ .name }}</span>
           {{ if .url }}</a>{{ end }}
-        </h3>
+        </div>
         {{ end }}
       </div>
 
       <link itemprop="url" href="{{ .Permalink }}">
 
-      <ul class="network-icon" aria-hidden="true">
+      {{/* Accessible names for the icon-only links below. Icons not listed fall back to their icon name. */}}
+      {{ $social_names := dict
+          "envelope" (cond (eq $.Site.Language.Lang "el") "Επικοινωνία" "Contact")
+          "cv" (cond (eq $.Site.Language.Lang "el") "Βιογραφικό (PDF)" "CV (PDF)")
+          "linkedin" "LinkedIn"
+          "x-twitter" "X (Twitter)"
+          "instagram" "Instagram"
+          "google-scholar" "Google Scholar"
+          "researchgate" "ResearchGate"
+          "ideas-repec" "RePEc"
+          "mendeley" "Mendeley"
+          "clarivate" "Web of Science"
+          "github" "GitHub"
+          "orcid" "ORCID"
+          "scopus" "Scopus"
+          "ssrn" "SSRN"
+          "impactstory" "Impactstory"
+      }}
+      <ul class="network-icon">
         {{ range $person.social }}
         {{ $pack := or .icon_pack "fas" }}
         {{ $pack_prefix := $pack }}
@@ -59,8 +77,8 @@
           {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
         {{ end }}
         <li>
-          <a itemprop="sameAs" href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }}>
-            <i class="{{ $pack }} {{ $pack_prefix }}-{{ .icon }} big-icon"></i>
+          <a itemprop="sameAs" href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ index $social_names .icon | default (humanize .icon) }}">
+            <i class="{{ $pack }} {{ $pack_prefix }}-{{ .icon }} big-icon" aria-hidden="true"></i>
           </a>
         </li>
         {{ end }}
@@ -71,7 +89,7 @@
   <div class="col-12 col-lg-8" itemprop="description">
 
     {{/* Only display widget title in explicit instances of about widget, not in author pages. */}}
-    {{ if and $page.Params.widget $page.Title }}<h1>{{ $page.Title | markdownify | emojify }}</h1>{{ end }}
+    {{ if and $page.Params.widget $page.Title }}<h2 class="section-title">{{ $page.Title | markdownify | emojify }}</h2>{{ end }}
 
     {{ $person_page.Content }}
 

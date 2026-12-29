@@ -77,4 +77,4 @@ Welcome to the audio versions of my papers and featured podcasts. Here you can l
 
 **Main Theme**: This study examines how a firm's proximity to political power, specifically its location within the US political landscape, influences its cash holding decisions. The authors argue that firms headquartered in states with a higher degree of political alignment with the President's party face elevated policy risk, leading them to adopt more conservative cash policies as a hedging mechanism.
 
-You can listen to the audio version of this paper [here](https://podcasters.spotify.com/pod/show/stathis-magerakis/episodes/Episode-1-The-Effect-of-Proximity-to-Political-Power-on-Corporate-Cash-Policy-e2q8jui).
+[Listen to Episode 1, the audio version of this paper](https://podcasters.spotify.com/pod/show/stathis-magerakis/episodes/Episode-1-The-Effect-of-Proximity-to-Political-Power-on-Corporate-Cash-Policy-e2q8jui).

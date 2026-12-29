@@ -93,9 +93,8 @@
 
         {{ if .Site.Params.search.engine }}
         <li class="nav-item">
-          <a class="nav-link js-search" href="#"><i class="fas fa-search" aria-hidden="true"></i></a>
+          <a class="nav-link js-search" href="#" aria-label="{{ i18n "search" }}"><i class="fas fa-search" aria-hidden="true"></i></a>
         </li>
-        <div></div>
         {{ end }}
 
         {{ if .IsTranslated }}
@@ -118,7 +117,7 @@
 
         {{ if .Site.Params.day_night }}
         <li class="nav-item">
-          <a class="nav-link js-dark-toggle" href="#"><i class="fas fa-moon" aria-hidden="true"></i></a>
+          <a class="nav-link js-dark-toggle" href="#" aria-label="{{ if eq .Site.Language.Lang "el" }}Εναλλαγή σκούρου θέματος{{ else }}Toggle dark mode{{ end }}"><i class="fas fa-moon" aria-hidden="true"></i></a>
         </li>
         {{ end }}
 
@@ -127,3 +126,6 @@
     </div><!-- /.navbar-collapse -->
   </div><!-- /.container -->
 </nav>
+
+{{/* Main landmark, closed in footer_container.html. Docs pages have their own <main>. */}}
+{{ if ne .Type "docs" }}<main id="main-content">{{ end }}
