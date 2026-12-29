@@ -40,7 +40,7 @@ date_format = "Jan 2006"
 [[item]]
   organization = "Corporate Finance Institute® (CFI)"
   organization_url = "https://corporatefinanceinstitute.com/"
-  title = "The Finance of Climate Change"
+  title = "Bloomberg Essentials"
   url = ""
   certificate_url = "https://credentials.corporatefinanceinstitute.com/cf12a615-7ff7-4527-a994-ea201899d0f4"
   date_start = "2020-11-08"

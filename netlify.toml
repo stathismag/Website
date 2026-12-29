@@ -37,6 +37,25 @@
   ignore = "exit 0"
 
 # ============================================================
+# ROOT ADDRESS
+# smagerakis.gr/ -> /el/ for browsers set to Greek, otherwise /en/.
+# force = true is needed because Hugo also writes a redirect page there.
+# The Greek rule is a 302 because it depends on the visitor.
+# ============================================================
+[[redirects]]
+  from = "/"
+  to = "/el/"
+  status = 302
+  force = true
+  conditions = {Language = ["el"]}
+
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 301
+  force = true
+
+# ============================================================
 # SECURITY HEADERS
 # ============================================================
 [[headers]]
